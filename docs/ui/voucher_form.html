@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AeroVoucher | Voucher Generator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .voucher-perforation {
+            background-image: radial-gradient(circle, transparent 70%, #dfe9fa 75%);
+            background-size: 20px 20px;
+            background-position: 0 -10px;
+            background-repeat: repeat-x;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#dee3ed",
+                        "on-surface-variant": "#444650",
+                        "on-surface": "#121c28",
+                        "inverse-primary": "#b4c5ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#ce755a",
+                        "surface-dim": "#d1dbec",
+                        "on-secondary-container": "#5f656d",
+                        "surface-container-high": "#dfe9fa",
+                        "on-tertiary-fixed-variant": "#77311c",
+                        "outline": "#757681",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#c1c7d0",
+                        "surface-container-low": "#eef4ff",
+                        "on-secondary-fixed-variant": "#42474f",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#455b9d",
+                        "primary-container": "#002060",
+                        "tertiary-fixed-dim": "#ffb59f",
+                        "surface-bright": "#f8f9ff",
+                        "surface-container-highest": "#d9e3f4",
+                        "on-primary-container": "#748acf",
+                        "primary": "#000d33",
+                        "surface": "#f8f9ff",
+                        "tertiary": "#280500",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#27313e",
+                        "surface-container": "#e5eeff",
+                        "secondary-container": "#dee3ed",
+                        "background": "#f8f9ff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "secondary": "#595f67",
+                        "on-primary-fixed-variant": "#2c4383",
+                        "on-background": "#121c28",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#ffdbd1",
+                        "on-error": "#ffffff",
+                        "primary-fixed": "#dbe1ff",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-primary-fixed": "#00174b",
+                        "surface-variant": "#d9e3f4",
+                        "on-secondary-fixed": "#161c23",
+                        "tertiary-container": "#4b1101",
+                        "outline-variant": "#c5c6d2",
+                        "on-tertiary-fixed": "#3a0a00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "container-max": "1280px",
+                        "gutter": "16px",
+                        "margin-desktop": "32px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "data-mono": ["JetBrains Mono"],
+                        "label-caps": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "data-mono": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-lg overflow-hidden h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-on-surface border-b border-outline-variant dark:border-outline flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-16 z-50 shrink-0">
+<div class="flex items-center gap-4">
+<span class="text-headline-md font-headline-md font-bold text-primary dark:text-primary-fixed">AeroVoucher</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-surface-container-low dark:hover:bg-on-surface-variant transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-low dark:hover:bg-on-surface-variant transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- SideNavBar -->
+<aside class="bg-secondary-container dark:bg-on-secondary-container h-full w-64 hidden md:flex flex-col shrink-0">
+<div class="p-6">
+<h2 class="text-label-caps font-label-caps text-on-secondary-container uppercase opacity-60 mb-2">Crew Ops</h2>
+<p class="text-body-sm font-body-sm text-on-secondary-container">Voucher System</p>
+</div>
+<nav class="flex-1 px-4 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container rounded-lg font-bold scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">confirmation_number</span>
+<span class="text-label-caps font-label-caps">Generator</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-secondary-container dark:text-secondary-fixed-dim hover:bg-surface-container-highest transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="text-label-caps font-label-caps">History</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-secondary-container dark:text-secondary-fixed-dim hover:bg-surface-container-highest transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">flight</span>
+<span class="text-label-caps font-label-caps">Fleet List</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-secondary-container dark:text-secondary-fixed-dim hover:bg-surface-container-highest transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="text-label-caps font-label-caps">Support</span>
+</a>
+</nav>
+<div class="p-4 mt-auto">
+<div class="bg-surface-container-highest p-4 rounded-xl flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed font-bold">JD</div>
+<div class="overflow-hidden">
+<p class="text-body-sm font-bold truncate text-on-surface">Captain Doe</p>
+<p class="text-xs text-on-surface-variant truncate">Crew #88412</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 overflow-y-auto p-margin-mobile md:p-margin-desktop bg-surface-container-low hide-scrollbar">
+<div class="max-w-4xl mx-auto space-y-8 pb-20 md:pb-8">
+<!-- Error Banner (Hidden by default) -->
+<div class="hidden flex items-center gap-4 bg-red-50 border-l-4 border-error p-4 rounded-r-lg shadow-sm" id="error-banner">
+<span class="material-symbols-outlined text-error">warning</span>
+<div class="flex-1">
+<h3 class="font-bold text-error">Voucher Generation Conflict</h3>
+<p class="text-body-sm text-red-800">Vouchers already exist for flight <span id="error-flight">GA102</span> on the selected date.</p>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors" onclick="hideError()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Form Section -->
+<section class="bg-white p-8 rounded-xl border border-outline-variant shadow-sm">
+<div class="mb-8">
+<h1 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg text-primary mb-2">Voucher Generator</h1>
+<p class="text-on-surface-variant">Complete the flight details to generate seat assignment vouchers for authorized crew personnel.</p>
+</div>
+<form class="space-y-6" id="generator-form" onsubmit="handleGenerate(event)">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Crew Name -->
+<div class="flex flex-col gap-2">
+<label class="text-label-caps font-label-caps text-on-surface-variant uppercase" for="crew_name">Crew Name</label>
+<input class="w-full bg-white border border-outline-variant px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary-container transition-all" id="crew_name" placeholder="Full Name" required="" type="text"/>
+</div>
+<!-- Crew ID -->
+<div class="flex flex-col gap-2">
+<label class="text-label-caps font-label-caps text-on-surface-variant uppercase" for="crew_id">Crew ID</label>
+<input class="w-full bg-white border border-outline-variant px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary-container transition-all" id="crew_id" placeholder="ID Number" required="" type="text"/>
+</div>
+<!-- Flight Number -->
+<div class="flex flex-col gap-2">
+<label class="text-label-caps font-label-caps text-on-surface-variant uppercase" for="flight_number">Flight Number</label>
+<input class="w-full bg-white border border-outline-variant px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary-container transition-all" id="flight_number" placeholder="e.g., GA102" required="" type="text"/>
+</div>
+<!-- Flight Date -->
+<div class="flex flex-col gap-2">
+<label class="text-label-caps font-label-caps text-on-surface-variant uppercase" for="flight_date">Flight Date</label>
+<input class="w-full bg-white border border-outline-variant px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary-container transition-all" id="flight_date" required="" type="date"/>
+</div>
+<!-- Aircraft Type -->
+<div class="flex flex-col gap-2 md:col-span-2">
+<label class="text-label-caps font-label-caps text-on-surface-variant uppercase" for="aircraft_type">Aircraft Type</label>
+<div class="relative">
+<select class="w-full bg-white border border-outline-variant px-4 py-3 appearance-none focus:outline-none focus:ring-2 focus:ring-primary-container transition-all cursor-pointer" id="aircraft_type" required="">
+<option disabled="" selected="" value="">Select Aircraft</option>
+<option value="ATR">ATR (72-600)</option>
+<option value="Airbus 320">Airbus 320</option>
+<option value="Boeing 737 Max">Boeing 737 Max</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-primary">expand_more</span>
+</div>
+</div>
+</div>
+<div class="pt-4">
+<button class="w-full md:w-auto bg-primary text-on-primary px-10 py-4 font-bold rounded-lg shadow-md hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-2" type="submit">
+<span class="material-symbols-outlined">auto_awesome</span>
+                                GENERATE VOUCHERS
+                            </button>
+</div>
+</form>
+</section>
+<!-- Result Section (Animated) -->
+<section class="hidden transition-all duration-500 transform translate-y-10 opacity-0" id="result-area">
+<div class="bg-surface-container-high rounded-xl p-8 border-2 border-dashed border-primary/20 relative overflow-hidden">
+<!-- Success Banner -->
+<div class="flex items-center gap-3 mb-8 bg-emerald-50 text-emerald-800 p-4 rounded-lg border border-emerald-200">
+<span class="material-symbols-outlined">check_circle</span>
+<span class="font-bold">VOUCHERS GENERATED SUCCESSFULLY</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
+<!-- Voucher Card 1 -->
+<div class="bg-white rounded-lg shadow-lg overflow-hidden border border-outline-variant">
+<div class="voucher-perforation h-4 w-full bg-surface-container-high"></div>
+<div class="p-6 space-y-4">
+<p class="text-label-caps font-label-caps text-on-surface-variant uppercase">Voucher 01</p>
+<div class="flex items-baseline gap-2">
+<span class="text-label-caps font-label-caps text-on-surface-variant">SEAT:</span>
+<span class="text-4xl font-data-mono font-bold text-primary" id="seat-1">32C</span>
+</div>
+<div class="pt-4 border-t border-outline-variant flex justify-between items-end">
+<div>
+<p class="text-xs text-on-surface-variant uppercase">Issued To</p>
+<p class="text-body-sm font-bold" id="res-crew-id-1">#88412</p>
+</div>
+<span class="material-symbols-outlined text-primary/30 text-4xl">qr_code_2</span>
+</div>
+</div>
+</div>
+<!-- Voucher Card 2 -->
+<div class="bg-white rounded-lg shadow-lg overflow-hidden border border-outline-variant">
+<div class="voucher-perforation h-4 w-full bg-surface-container-high"></div>
+<div class="p-6 space-y-4">
+<p class="text-label-caps font-label-caps text-on-surface-variant uppercase">Voucher 02</p>
+<div class="flex items-baseline gap-2">
+<span class="text-label-caps font-label-caps text-on-surface-variant">SEAT:</span>
+<span class="text-4xl font-data-mono font-bold text-primary" id="seat-2">07F</span>
+</div>
+<div class="pt-4 border-t border-outline-variant flex justify-between items-end">
+<div>
+<p class="text-xs text-on-surface-variant uppercase">Issued To</p>
+<p class="text-body-sm font-bold" id="res-crew-id-2">#88412</p>
+</div>
+<span class="material-symbols-outlined text-primary/30 text-4xl">qr_code_2</span>
+</div>
+</div>
+</div>
+<!-- Voucher Card 3 -->
+<div class="bg-white rounded-lg shadow-lg overflow-hidden border border-outline-variant">
+<div class="voucher-perforation h-4 w-full bg-surface-container-high"></div>
+<div class="p-6 space-y-4">
+<p class="text-label-caps font-label-caps text-on-surface-variant uppercase">Voucher 03</p>
+<div class="flex items-baseline gap-2">
+<span class="text-label-caps font-label-caps text-on-surface-variant">SEAT:</span>
+<span class="text-4xl font-data-mono font-bold text-primary" id="seat-3">14D</span>
+</div>
+<div class="pt-4 border-t border-outline-variant flex justify-between items-end">
+<div>
+<p class="text-xs text-on-surface-variant uppercase">Issued To</p>
+<p class="text-body-sm font-bold" id="res-crew-id-3">#88412</p>
+</div>
+<span class="material-symbols-outlined text-primary/30 text-4xl">qr_code_2</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-8 flex justify-center">
+<button class="text-label-caps font-label-caps text-primary border-b border-primary hover:opacity-70 transition-opacity" onclick="resetForm()">
+                                GENERATE NEW BATCH
+                            </button>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+<!-- BottomNavBar -->
+<nav class="bg-surface dark:bg-on-surface border-t border-outline-variant dark:border-outline fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 pb-safe md:hidden">
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed font-bold scale-90 transition-all" href="#">
+<span class="material-symbols-outlined" data-weight="fill">confirmation_number</span>
+<span class="text-label-caps font-label-caps">Voucher</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant active:bg-surface-variant transition-all" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="text-label-caps font-label-caps">History</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant active:bg-surface-variant transition-all" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-caps font-label-caps">Profile</span>
+</a>
+</nav>
+<script>
+        function hideError() {
+            document.getElementById('error-banner').classList.add('hidden');
+        }
+
+        function resetForm() {
+            const resultArea = document.getElementById('result-area');
+            resultArea.classList.add('opacity-0', 'translate-y-10');
+            setTimeout(() => {
+                resultArea.classList.add('hidden');
+                document.getElementById('generator-form').reset();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 300);
+        }
+
+        function handleGenerate(e) {
+            e.preventDefault();
+            
+            const flightNum = document.getElementById('flight_number').value.toUpperCase();
+            const aircraft = document.getElementById('aircraft_type').value;
+            const crewId = document.getElementById('crew_id').value;
+
+            // Mock check for existing vouchers (Conflict Case: GA102)
+            if (flightNum === 'GA102') {
+                const banner = document.getElementById('error-banner');
+                document.getElementById('error-flight').textContent = flightNum;
+                banner.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
+            }
+
+            hideError();
+
+            // Seat Generation Logic
+            let maxRows = 32;
+            let seatsPool = ['A', 'B', 'C', 'D', 'E', 'F'];
+            
+            if (aircraft === 'ATR') {
+                maxRows = 18;
+                seatsPool = ['A', 'C', 'D', 'F']; // ATR typically 2-2 configuration
+            }
+
+            const generateSeat = () => {
+                const row = Math.floor(Math.random() * maxRows) + 1;
+                const letter = seatsPool[Math.floor(Math.random() * seatsPool.length)];
+                return `${row.toString().padStart(2, '0')}${letter}`;
+            };
+
+            // Update UI with generated data
+            document.getElementById('seat-1').textContent = generateSeat();
+            document.getElementById('seat-2').textContent = generateSeat();
+            document.getElementById('seat-3').textContent = generateSeat();
+            
+            document.getElementById('res-crew-id-1').textContent = `#${crewId}`;
+            document.getElementById('res-crew-id-2').textContent = `#${crewId}`;
+            document.getElementById('res-crew-id-3').textContent = `#${crewId}`;
+
+            // Animate In Results
+            const resultArea = document.getElementById('result-area');
+            resultArea.classList.remove('hidden');
+            setTimeout(() => {
+                resultArea.classList.remove('opacity-0', 'translate-y-10');
+                resultArea.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 50);
+        }
+    </script>
+</body></html>
